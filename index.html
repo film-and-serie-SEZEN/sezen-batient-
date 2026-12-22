@@ -175,11 +175,34 @@
     .hero{padding-top:120px;padding-bottom:60px}
     .logo-txt small{display:none}
   }
+
+  /* NOEL (masqué automatiquement après le 6 janvier) */
+  .noel{display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 44px;font-size:13px;letter-spacing:.6px;color:var(--sable-clair);background:linear-gradient(90deg,#1b1512,#2a1c15 50%,#1b1512);border-bottom:1px solid rgba(217,185,138,.25);position:relative;text-align:center}
+  .noel .etoile{color:var(--sable);display:inline-block;animation:scintille 2.4s ease-in-out infinite}
+  .noel .etoile:last-of-type{animation-delay:1.2s}
+  .noel b{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--sable);font-size:15px}
+  .noel button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--doux);font-size:16px;cursor:pointer;padding:4px 8px}
+  .noel button:hover{color:var(--sable)}
+  @keyframes scintille{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+  nav.avec-noel{padding-top:0}
+  nav.avec-noel .noel{margin-bottom:18px}
+  nav.avec-noel.solid .noel{margin-bottom:12px}
+  #neige{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+  .noel-court{display:none}
+  body.avec-noel .hero{padding-top:170px}
+  @media (max-width:900px){.noel{font-size:12px;padding:8px 38px}.noel b{font-size:14px}.noel-long{display:none}.noel-court{display:inline}body.avec-noel .hero{padding-top:165px}}
+  @media (prefers-reduced-motion:reduce){.noel .etoile{animation:none}}
 </style>
 </head>
 <body>
 
 <nav id="nav">
+  <div class="noel" id="noel" hidden>
+    <span class="etoile">✦</span>
+    <span><b>Joyeuses fêtes</b><span class="noel-long"> — toute l'équipe Sezen Bâtiment vous souhaite une belle fin d'année</span><span class="noel-court"> de la part de Sezen Bâtiment</span></span>
+    <span class="etoile">✦</span>
+    <button id="noel-x" aria-label="Fermer">×</button>
+  </div>
   <div class="wrap">
     <a href="#accueil" class="logo">
       <div class="logo-mark">SB</div>
@@ -199,6 +222,7 @@
 
 <!-- HERO -->
 <header class="hero" id="accueil">
+  <canvas id="neige" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="tag reveal">Allonnes · Le Mans · Sarthe</div>
     <h1 class="reveal">Bâtir solide.<br>Bâtir <em>durable.</em></h1>
@@ -376,6 +400,37 @@ document.querySelectorAll('.galerie .photo').forEach(p=>p.onclick=()=>{
   lbimg.src=i.src; lb.classList.add('on');
 });
 lb.onclick=()=>lb.classList.remove('on');
+</script>
+<script>
+/* Noël : bandeau + neige légère, du 1er décembre au 6 janvier */
+(function(){
+  var d=new Date(), m=d.getMonth(), j=d.getDate();
+  if(!((m===11)||(m===0&&j<=6))) { var c=document.getElementById('neige'); if(c) c.remove(); return; }
+  var b=document.getElementById('noel'), nav=document.getElementById('nav');
+  var ferme=false; try{ferme=sessionStorage.getItem('noelFerme')==='1'}catch(e){}
+  if(b && !ferme){ b.hidden=false; nav.classList.add('avec-noel'); document.body.classList.add('avec-noel'); }
+  document.getElementById('noel-x').onclick=function(){ b.hidden=true; nav.classList.remove('avec-noel'); document.body.classList.remove('avec-noel'); try{sessionStorage.setItem('noelFerme','1')}catch(e){} };
+  var cv=document.getElementById('neige'); if(!cv||!cv.getContext) return;
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ctx=cv.getContext('2d'), W,H,dpr, flocons=[];
+  function taille(){ dpr=Math.min(window.devicePixelRatio||1,2); W=cv.offsetWidth; H=cv.offsetHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  taille(); addEventListener('resize',taille);
+  var n=Math.round(Math.min(70,W/14));
+  for(var i=0;i<n;i++) flocons.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.6,v:Math.random()*.5+.25,o:Math.random()*.5+.25,p:Math.random()*6.28});
+  var visible=true;
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(cv);
+  (function boucle(){
+    if(visible){
+      ctx.clearRect(0,0,W,H);
+      for(var i=0;i<flocons.length;i++){ var f=flocons[i];
+        f.y+=f.v; f.p+=.01; f.x+=Math.sin(f.p)*.3;
+        if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}
+        ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,6.283);
+        ctx.fillStyle='rgba(236,217,184,'+(f.o*(1-f.y/H*.7))+')'; ctx.fill(); }
+    }
+    requestAnimationFrame(boucle);
+  })();
+})();
 </script>
 </body>
 </html>
