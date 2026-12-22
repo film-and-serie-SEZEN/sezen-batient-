@@ -73,7 +73,7 @@
   .lead{color:var(--doux);font-size:17px;max-width:600px}
 
   /* A PROPOS */
-  .apropos{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:center}
+  .apropos{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
   .duo{position:relative;height:560px}
   .duo .photo:first-child{position:absolute;left:0;top:0;width:72%;height:82%}
   .duo .photo:nth-child(2){position:absolute;right:0;bottom:0;width:52%;height:52%;border:8px solid var(--noir)}
@@ -81,7 +81,7 @@
   .badge{position:absolute;left:-14px;bottom:40px;z-index:3;background:var(--sable);color:var(--noir);padding:20px 24px;font-family:var(--serif)}
   .badge b{font-size:38px;display:block;line-height:1}
   .badge span{font-family:var(--sans);font-size:11px;letter-spacing:2px;text-transform:uppercase}
-  .valeurs{margin-top:36px;display:grid;gap:22px}
+  .valeurs{display:grid;gap:26px}
   .valeur{display:flex;gap:18px}
   .valeur i{flex:none;width:46px;height:46px;border:1px solid var(--ligne);display:grid;place-items:center;color:var(--sable);font-style:normal;font-family:var(--serif);font-size:18px}
   .valeur h4{font-size:16px;margin-bottom:2px}
@@ -162,7 +162,7 @@
     nav .btn{display:none}
     section{padding:84px 0}
     .apropos,.contact-box{grid-template-columns:1fr}
-    .apropos{gap:60px}
+    .apropos{gap:40px}
     .duo{height:420px}
     .grille{grid-template-columns:1fr}
     .carte,.carte:nth-child(4),.carte:nth-child(5){grid-column:auto}
@@ -242,15 +242,12 @@
 <!-- A PROPOS -->
 <section id="apropos">
   <div class="wrap apropos">
-    <div class="duo reveal">
-      <div class="photo" data-photo="equipe"></div>
-      <div class="photo" data-photo="detail"></div>
-      <div class="badge"><b>SB</b><span>Depuis 2017</span></div>
-    </div>
     <div class="reveal">
       <div class="tag">L'entreprise</div>
       <h2>Le gros œuvre, <em>c'est notre métier.</em></h2>
       <p class="lead">Basée à Allonnes et dirigée par Murat Sezen, Sezen Bâtiment réalise vos travaux de maçonnerie et de gros œuvre avec ses propres équipes, de la fondation à l'élévation.</p>
+    </div>
+    <div class="reveal">
       <div class="valeurs">
         <div class="valeur"><i>01</i><div><h4>Un travail qui dure</h4><p>Des matériaux de qualité et les règles de l'art respectées sur chaque ouvrage.</p></div></div>
         <div class="valeur"><i>02</i><div><h4>Proximité</h4><p>Une entreprise locale qui connaît le terrain sarthois et se déplace pour voir votre projet.</p></div></div>
