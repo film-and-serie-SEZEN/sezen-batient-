@@ -192,6 +192,17 @@
   body.avec-noel .hero{padding-top:170px}
   @media (max-width:900px){.noel{font-size:12px;padding:8px 38px}.noel b{font-size:14px}.noel-long{display:none}.noel-court{display:inline}body.avec-noel .hero{padding-top:165px}}
   @media (prefers-reduced-motion:reduce){.noel .etoile{animation:none}}
+
+  /* FONDATEUR */
+  .fondateur{background:var(--anthracite)}
+  .fondateur-grille{display:grid;grid-template-columns:.85fr 1fr;gap:80px;align-items:center}
+  .fondateur .photo{aspect-ratio:4/5;width:100%}
+  .fondateur [data-photo="equipe"] img{object-position:72% 55%}
+  .fondateur .signature{margin-top:32px;padding-top:24px;border-top:1px solid var(--ligne);display:flex;flex-direction:column;gap:2px}
+  .fondateur .signature b{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--sable)}
+  .fondateur .signature span{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--doux)}
+  .fondateur .lead+.lead{margin-top:16px}
+  @media (max-width:900px){.fondateur-grille{grid-template-columns:1fr;gap:40px}.fondateur .photo{aspect-ratio:4/4.4}}
 </style>
 </head>
 <body>
@@ -253,6 +264,20 @@
         <div class="valeur"><i>02</i><div><h4>Proximité</h4><p>Une entreprise locale qui connaît le terrain sarthois et se déplace pour voir votre projet.</p></div></div>
         <div class="valeur"><i>03</i><div><h4>Transparence</h4><p>Un devis clair, un planning annoncé, un chantier propre.</p></div></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- FONDATEUR -->
+<section class="fondateur" id="fondateur">
+  <div class="wrap fondateur-grille">
+    <div class="photo reveal" data-photo="equipe"></div>
+    <div class="reveal">
+      <div class="tag">Le fondateur</div>
+      <h2>Murat Sezen, <em>sur le terrain.</em></h2>
+      <p class="lead">Murat Sezen a fondé Sezen Bâtiment en 2017 à Allonnes, dans la Sarthe. Spécialisée en maçonnerie générale et en gros œuvre, l'entreprise réalise des constructions neuves, des extensions et des rénovations, pour les particuliers comme pour les professionnels.</p>
+      <p class="lead">Sur chaque chantier, il défend la même idée : un travail solide, fait par ses propres équipes, avec des matériaux de qualité et dans le respect des règles de l'art.</p>
+      <div class="signature"><b>Murat Sezen</b><span>Fondateur · Sezen Bâtiment</span></div>
     </div>
   </div>
 </section>
